@@ -7,7 +7,7 @@ Note: newer versions of the software packages referenced may exist, so feel free
 
 ## Overview
 
-This is the list of software downloads needed in order to connect R via RJDBC to Snowflake:
+This is the list of software downloads needed in order to connect R via `RJDBC` to Snowflake:
 
 * Xcode Command Line Tools
 * Java 6
@@ -94,7 +94,7 @@ open R-3.2.1.pkg
 
 Now walk through the install to complete.
 
-Now we need to tell R to use our Java 8 as it's JAVA_HOME
+Now we need to tell R to use our Java 8 as it's `JAVA_HOME`
 
 ```
 R CMD javareconf
@@ -126,7 +126,7 @@ Updating Java configuration in /Library/Frameworks/R.framework/Resources
 Done.
 ```
 
-Now install rJava from source and compile it against the Java 8 JDK.
+Now install `rJava` from source and compile it against the Java 8 JDK.
 
 ```
 R -e 'install.packages("rJava", type="source", repos="http://cran.us.r-project.org")'
