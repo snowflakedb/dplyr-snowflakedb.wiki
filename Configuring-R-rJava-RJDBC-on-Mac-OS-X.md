@@ -129,14 +129,14 @@ Done.
 Now install `rJava` from source and compile it against the Java 8 JDK.
 
 ```
-R -e 'install.packages("rJava", type="source", repos="http://cran.us.r-project.org")'
+R --quiet -e 'install.packages("rJava", type="source", repos="http://cran.us.r-project.org")'
 ```
 
 Now let's check that rJava can be loaded correctly and returns the correct JDK version.
 This command should return the string `1.8.0_51-b16` (or whatever Java 8 version you installed).
 
 ```
-R -e 'library("rJava"); .jinit(); .jcall("java/lang/System", "S", "getProperty", "java.runtime.version")'
+R --quiet -e 'library("rJava"); .jinit(); .jcall("java/lang/System", "S", "getProperty", "java.runtime.version")'
 ```
 
 ### Finish
