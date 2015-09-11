@@ -54,8 +54,8 @@ Now walk through the install to complete.
 Install Java 8. Note: newer versions may be available.
 
 ```
-curl -#ROL -b "oraclelicense=a" http://download.oracle.com/otn-pub/java/jdk/8u51-b16/jdk-8u51-macosx-x64.dmg
-open jdk-8u51-macosx-x64.dmg
+curl -#ROL -b "oraclelicense=a"  http://download.oracle.com/otn-pub/java/jdk/8u60-b27/jdk-8u60-macosx-x64.dmg
+open jdk-8u60-macosx-x64.dmg
 ```
 
 Now walk through the install to complete.
@@ -72,16 +72,16 @@ You should see something like
 ```
 bash-3.2$ /usr/libexec/java_home -V
 Matching Java Virtual Machines (3):
-    1.8.0_51, x86_64:	"Java SE 8"	/Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home
+    1.8.0_60, x86_64:	"Java SE 8"	/Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home
     1.6.0_65-b14-468, x86_64:	"Java SE 6"	/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home
     1.6.0_65-b14-468, i386:	"Java SE 6"	/Library/Java/JavaVirtualMachines/1.6.0.jdk/Contents/Home
 
-/Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home
+/Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home
 
 bash-3.2$ java -version
-java version "1.8.0_51"
-Java(TM) SE Runtime Environment (build 1.8.0_51-b16)
-Java HotSpot(TM) 64-Bit Server VM (build 25.51-b03, mixed mode)
+java version "1.8.0_60"
+Java(TM) SE Runtime Environment (build 1.8.0_60-b27)
+Java HotSpot(TM) 64-Bit Server VM (build 25.60-b23, mixed mode)
 ```
 
 ### R for OS X
@@ -104,8 +104,8 @@ You should see output similar to
 
 ```
 Java interpreter : /usr/bin/java
-Java version     : 1.8.0_51
-Java home path   : /Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/jre
+Java version     : 1.8.0_60
+Java home path   : /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre
 Java compiler    : /usr/bin/javac
 Java headers gen.: /usr/bin/javah
 Java archive tool: /usr/bin/jar
@@ -114,11 +114,11 @@ Non-system Java on OS X
 trying to compile and link a JNI program
 detected JNI cpp flags    : -I$(JAVA_HOME)/../include -I$(JAVA_HOME)/../include/darwin
 detected JNI linker flags : -L$(JAVA_HOME)/lib/server -ljvm
-clang -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG -I/Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/jre/../include -I/Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/jre/../include/darwin -I/usr/local/include -I/usr/local/include/freetype2 -I/opt/X11/include    -fPIC  -Wall -mtune=core2 -g -O2  -c conftest.c -o conftest.o
-clang -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R.framework/Resources/lib -L/usr/local/lib -o conftest.so conftest.o -L/Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/jre/lib/server -ljvm -F/Library/Frameworks/R.framework/.. -framework R -Wl,-framework -Wl,CoreFoundation
+clang -I/Library/Frameworks/R.framework/Resources/include -DNDEBUG -I/Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre/../include -I/Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre/../include/darwin -I/usr/local/include -I/usr/local/include/freetype2 -I/opt/X11/include    -fPIC  -Wall -mtune=core2 -g -O2  -c conftest.c -o conftest.o
+clang -dynamiclib -Wl,-headerpad_max_install_names -undefined dynamic_lookup -single_module -multiply_defined suppress -L/Library/Frameworks/R.framework/Resources/lib -L/usr/local/lib -o conftest.so conftest.o -L/Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre/lib/server -ljvm -F/Library/Frameworks/R.framework/.. -framework R -Wl,-framework -Wl,CoreFoundation
 
 
-JAVA_HOME        : /Library/Java/JavaVirtualMachines/jdk1.8.0_51.jdk/Contents/Home/jre
+JAVA_HOME        : /Library/Java/JavaVirtualMachines/jdk1.8.0_60.jdk/Contents/Home/jre
 Java library path: $(JAVA_HOME)/lib/server
 JNI cpp flags    : -I$(JAVA_HOME)/../include -I$(JAVA_HOME)/../include/darwin
 JNI linker flags : -L$(JAVA_HOME)/lib/server -ljvm
@@ -133,7 +133,7 @@ R --quiet -e 'install.packages("rJava", type="source", repos="http://cran.us.r-p
 ```
 
 Now let's check that rJava can be loaded correctly and returns the correct JDK version.
-This command should return the string `1.8.0_51-b16` (or whatever Java 8 version you installed).
+This command should return the string `1.8.0_60-b27` (or whatever Java 8 version you installed).
 
 ```
 R --quiet -e 'library("rJava"); .jinit(); .jcall("java/lang/System", "S", "getProperty", "java.runtime.version")'
