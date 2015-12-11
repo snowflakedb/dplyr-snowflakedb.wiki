@@ -88,8 +88,8 @@ Java HotSpot(TM) 64-Bit Server VM (build 25.60-b23, mixed mode)
 Download and install the R package for OS X.
 
 ```
-curl -#ROL https://cran.rstudio.com/bin/macosx/R-3.2.1.pkg
-open R-3.2.1.pkg
+curl -#ROL https://cran.rstudio.com/bin/macosx/R-3.2.3.pkg
+open R-3.2.3.pkg
 ```
 
 Now walk through the install to complete.
@@ -130,6 +130,20 @@ Now install `rJava` from source and compile it against the Java 8 JDK.
 
 ```
 R --quiet -e 'install.packages("rJava", type="source", repos="http://cran.us.r-project.org")'
+```
+
+Note: On OS X 10.11 (El Capitan) this may fail with the following error:
+
+```
+checking whether JNI programs can be compiled... yes
+checking JNI data types... configure: error: One or more JNI types differ from the corresponding native type. You may need to use non-standard compiler flags or a different compiler in order to fix this.
+ERROR: configuration failed for package ‘rJava’
+```
+If you see this error use the following:
+
+```
+curl -#ROL https://www.rforge.net/rJava/snapshot/rJava_0.9-8.tar.gz
+R CMD INSTALL rJava_0.9-8.tar.gz
 ```
 
 Now let's check that rJava can be loaded correctly and returns the correct JDK version.
