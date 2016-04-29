@@ -210,7 +210,7 @@ This is a known limitation with RStudio on OS X. See this link for more details:
 
 ## Alternate solution to loading RStudio
 
-Based on this [Stack Overflow thread](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite), one can use the following to work around the `dyn.load` issues
+Based on this [Stack Overflow thread](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite), one can use the following to work around the `libjvm.dylib` loading issues.
 
 ```
 sudo ln -s $(/usr/libexec/java_home)/jre/lib/server/libjvm.dylib /usr/local/lib
