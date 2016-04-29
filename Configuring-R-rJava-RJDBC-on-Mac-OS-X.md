@@ -207,3 +207,11 @@ LD_LIBRARY_PATH=`/usr/libexec/java_home`/jre/lib/server open -a R
 This is a known limitation with RStudio on OS X. See this link for more details:
 [https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X]
 (https://support.rstudio.com/hc/communities/public/questions/200650933-rJava-fails-to-load-in-RStudio-Desktop-OS-X)
+
+## Alternate solution to loading RStudio
+
+Based on this [Stack Overflow thread](http://stackoverflow.com/questions/30738974/rjava-load-error-in-rstudio-r-after-upgrading-to-osx-yosemite), one can use the following to work around the `dyn.load` issues
+
+```
+sudo ln -s $(/usr/libexec/java_home)/jre/lib/server/libjvm.dylib /usr/local/lib
+```
